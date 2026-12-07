@@ -3,16 +3,21 @@ import * as github from '@actions/github'
 
 export async function run() {
   try {
+    const when = core.getInput('when')
+    const which = core.getInput('which')
+    if (which.match(/^[0-9]/)) {
+      core.setOutput('version', which)
+      return
+    }
+
     const resp = await fetch('https://endoflife.date/api/python.json')
     if (!resp.ok) {
       throw new Error(
         'failed to fetch Python EOL information (' + resp.statusText + ')'
       )
     }
-
     const payload = await resp.json()
 
-    const when = core.getInput('when')
     let cutoff
     if (when == '') {
       cutoff = new Date()
@@ -43,7 +48,6 @@ export async function run() {
       return String(x[0]) + '.' + String(x[1])
     }
 
-    const which = core.getInput('which')
     if (which == 'latest' || which == 'oldest') {
       if (supported.length == 0) {
         throw new Error("no supported versions at the specified 'when'")

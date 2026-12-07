@@ -48,6 +48,18 @@ describe('Retrieving supported versions', () => {
     )
   })
 
+  it('verbatim', async () => {
+    core.getInput.mockReturnValueOnce('')
+    core.getInput.mockReturnValueOnce('3.1')
+
+    await main.run()
+
+    expect(core.setOutput).toHaveBeenCalledWith(
+      'version',
+      '3.1'
+    )
+  })
+
   it('custom date (2 only)', async () => {
     core.getInput.mockReturnValueOnce('2002-01-01')
     core.getInput.mockReturnValueOnce('oldest')

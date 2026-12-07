@@ -12,7 +12,7 @@ without requiring manual reconfiguration to add new versions or remove EOL versi
 ### Inputs
 
 - `which` - Which supported versions to obtain.
-  This can be `latest` (default), `oldest` or `all`.
+  This can be `latest` (default), `oldest`, `all`, or any string starting with a number (e.g., `3.10`).
 - `when` - The date to use for determining supported versions.
   This should follow a `YYYY-MM-DD` format.
   Defaults to an empty string, which will use the current date.
@@ -20,8 +20,9 @@ without requiring manual reconfiguration to add new versions or remove EOL versi
 ### Outputs
 
 - `version` - The requested version.
-  For `latest` or `oldest`, this is a single string specifying the version.
-  For `all`, it is a string containing a JSON array of versions sorted from latest to oldest.
+  If `which` is set to `latest` or `oldest`, this is a single string specifying the version.
+  If `which` is set to `all`, it is a string containing a JSON array of versions sorted from latest to oldest.
+  If `which` is set to a string starting with a number, it will be returned verbatim.
 
 ## Examples
 

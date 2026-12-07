@@ -3,14 +3,14 @@ description: Find Python versions that are still supported, i.e., not EOL.
 author: BiocPy
 
 branding:
-  icon: info
-  color: blue
+  icon: layers
+  color: purple
 
 inputs:
   which:
     description:
       Which supported versions to obtain.
-      This can be `latest` (default), `oldest` or `all`.
+      This can be `latest` (default), `oldest`, `all`, or any string starting with a number (e.g., `3.10`).
     required: false
     default: 'latest'
   date:
@@ -25,8 +25,9 @@ outputs:
   version:
     description:
       The requested version.
-      For `latest` or `oldest`, this is a single string specifying the version.
-      For `all`, it is a string containing a JSON array of versions sorted from latest to oldest.
+      If `which` is set to `latest` or `oldest`, this is a single string specifying the version.
+      If `which` is set to `all`, it is a string containing a JSON array of versions sorted from latest to oldest.
+      If `which` is set to a string starting with a number, it will be returned verbatim.
 
 runs:
   using: node24

@@ -34073,16 +34073,21 @@ new Context();
 
 async function run() {
   try {
+    const when = getInput('when');
+    const which = getInput('which');
+    if (which.match(/^[0-9]/)) {
+      setOutput('version', which);
+      return
+    }
+
     const resp = await fetch('https://endoflife.date/api/python.json');
     if (!resp.ok) {
       throw new Error(
         'failed to fetch Python EOL information (' + resp.statusText + ')'
       )
     }
-
     const payload = await resp.json();
 
-    const when = getInput('when');
     let cutoff;
     if (when == '') {
       cutoff = new Date();
@@ -34113,7 +34118,6 @@ async function run() {
       return String(x[0]) + '.' + String(x[1])
     };
 
-    const which = getInput('which');
     if (which == 'latest' || which == 'oldest') {
       if (supported.length == 0) {
         throw new Error("no supported versions at the specified 'when'")
