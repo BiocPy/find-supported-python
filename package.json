@@ -40,8 +40,8 @@
   },
   "devDependencies": {
     "@jest/globals": "^30.5.2",
-    "@rollup/plugin-commonjs": "^29.0.3",
-    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "jest": "^30.5.2",
     "make-coverage-badge": "^1.2.0",
     "rollup": "^4.68.8"
